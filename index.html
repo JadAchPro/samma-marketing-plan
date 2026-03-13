@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit Marketing Stratégique — Samma Genève</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Login screen */
+  #login-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    font-family: 'Georgia', serif;
+  }
+  #login-box {
+    background: #fff;
+    padding: 3rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+  }
+  #login-box h1 {
+    font-size: 1.6rem;
+    color: #1a1a2e;
+    margin-bottom: 0.3rem;
+  }
+  #login-box p.subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 2rem;
+  }
+  #login-box input[type="password"] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: inherit;
+  }
+  #login-box input[type="password"]:focus {
+    border-color: #0f3460;
+  }
+  #login-box button {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    background: #0f3460;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.3s;
+  }
+  #login-box button:hover { background: #1a4a7a; }
+  #login-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    display: none;
+  }
+
+  /* Document content */
+  #document-content {
+    display: none;
+    font-family: 'Georgia', serif;
+    color: #2c2c2c;
+    line-height: 1.7;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2.5rem;
+    background: #fff;
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: #1a1a2e;
+    margin-top: 2.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 3px solid #0f3460;
+    padding-bottom: 0.5rem;
+  }
+  h1:first-child { margin-top: 0; }
+
+  h2 {
+    font-size: 1.5rem;
+    color: #0f3460;
+    margin-top: 2rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid #dde;
+    padding-bottom: 0.3rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  h4 {
+    font-size: 1.05rem;
+    color: #444;
+    margin-top: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  p { margin-bottom: 0.8rem; }
+
+  strong { color: #1a1a2e; }
+
+  em { font-style: italic; color: #555; }
+
+  .version {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .doc-title {
+    text-align: center;
+    font-size: 2.2rem;
+    border-bottom: none;
+    margin-bottom: 0.3rem;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #dde;
+    margin: 2rem 0;
+  }
+
+  ul, ol {
+    margin: 0.5rem 0 1rem 1.8rem;
+  }
+  li { margin-bottom: 0.3rem; }
+  li ul, li ol { margin-top: 0.3rem; margin-bottom: 0.3rem; }
+
+  blockquote {
+    border-left: 4px solid #0f3460;
+    background: #f8f9fb;
+    padding: 0.8rem 1.2rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: #555;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9rem;
+  }
+  th {
+    background: #0f3460;
+    color: #fff;
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  tr:nth-child(even) { background: #f8f9fb; }
+  tr:hover { background: #eef1f6; }
+
+  a { color: #0f3460; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .part-title {
+    font-size: 1.8rem;
+    color: #1a1a2e;
+    text-align: center;
+    margin-top: 3rem;
+    margin-bottom: 0.3rem;
+    border-bottom: 3px solid #0f3460;
+    padding-bottom: 0.5rem;
+  }
+  .part-subtitle {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .sommaire {
+    background: #f8f9fb;
+    border: 1px solid #dde;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    margin: 1rem 0 2rem;
+  }
+  .sommaire ul { list-style: none; margin-left: 0; }
+  .sommaire li { margin-bottom: 0.4rem; }
+  .sommaire strong { display: block; margin-bottom: 0.5rem; font-size: 1rem; }
+
+  .strikethrough { text-decoration: line-through; color: #999; }
+
+  /* Print styles */
+  @media print {
+    #login-screen { display: none !important; }
+    #document-content { display: block !important; padding: 0; max-width: 100%; }
+    body { font-size: 11pt; line-height: 1.5; }
+    h1 { page-break-before: always; font-size: 18pt; }
+    h1:first-child { page-break-before: avoid; }
+    .part-title { page-break-before: always; font-size: 18pt; }
+    h2 { font-size: 14pt; }
+    h3 { font-size: 12pt; }
+    table { font-size: 9pt; page-break-inside: avoid; }
+    blockquote { page-break-inside: avoid; }
+    a { color: #000; }
+    tr:hover { background: inherit; }
+  }
+
+  @media (max-width: 700px) {
+    #document-content { padding: 1rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem; }
+    h1, .doc-title, .part-title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="login-screen">
+  <div id="login-box">
+    <h1>Samma Genève</h1>
+    <p class="subtitle">Audit Marketing Stratégique — Document confidentiel</p>
+    <input type="password" id="password-input" placeholder="Mot de passe" autofocus>
+    <button onclick="checkPassword()">Accéder au document</button>
+    <p id="login-error">Mot de passe incorrect.</p>
+  </div>
+</div>
+
+<!-- Document Content -->
+<div id="document-content">
+
+<h1 class="doc-title">Audit Marketing Stratégique — Samma Genève</h1>
+<p class="version">Version 006 — Mise à jour le 02/03/2026</p>
+<hr>
+
+<h2>Synthèse exécutive</h2>
+
+<p><strong>Samma</strong> est un centre de bien-être premium combinant médecine traditionnelle chinoise et biohacking moderne, prévu pour ouvrir à Genève en septembre 2026.</p>
+
+<p><strong>La problématique :</strong> Comment construire une marque cohérente unissant deux univers a priori opposés (tradition millénaire et innovation technologique), éduquer un marché qui ne connaît pas le biohacking, et convertir l'intérêt en engagement client à 60–170 CHF/séance ?</p>
+
+<p><strong>La stratégie repose sur 5 axes :</strong></p>
+<ol>
+  <li><strong>Identité de marque</strong> — Résoudre la tension tradition/innovation par un positionnement "Médecine Intégrative d'Excellence"</li>
+  <li><strong>Acquisition multicanale</strong> — SEO, réseaux sociaux, publicité payante et contenu pédagogique</li>
+  <li><strong>Partenariats &amp; réseau offline</strong> — Ancrage local via B2B, médical, lieux premium et communauté exclusive</li>
+  <li><strong>Teasing &amp; lancement événementiel</strong> — 7 mois de montée en puissance avant l'ouverture</li>
+  <li><strong>Infrastructure CRM &amp; email</strong> — Capturer, convertir et fidéliser dès le premier contact</li>
+</ol>
+
+<p><strong>Cadrage budgétaire :</strong> Enveloppe de 45 000 CHF pour le socle incontournable, complétée par des options modulaires activables via investissement additionnel ou chiffre d'affaires en roulement post-ouverture.</p>
+
+<p><strong>Prochaines étapes immédiates :</strong> Finaliser la plateforme de marque (ateliers storytelling), choisir le CRM, et définir la priorisation budgétaire détaillée. L'audit SEO et l'étude concurrentielle digitale ont été réalisés (02/03/2026) — conclusions intégrées dans ce rapport.</p>
+
+<blockquote>Les termes techniques utilisés dans ce rapport sont définis dans le <strong>glossaire en annexe</strong>.</blockquote>
+
+<hr>
+
+<h2>Sommaire</h2>
+<div class="sommaire">
+  <strong>PARTIE I — DIAGNOSTIC</strong>
+  <ul>
+    <li>1. Le projet Samma — Présentation, contexte, objectifs</li>
+    <li>2. Le marché genevois — Dynamiques, concurrence, benchmark digital, opportunités, menaces</li>
+    <li>3. Les audiences cibles — Personas, attentes/freins, parcours client</li>
+    <li>4. État des lieux interne — Avantages concurrentiels, ressources, contraintes, maturité</li>
+    <li>5. Synthèse du diagnostic</li>
+  </ul>
+  <strong>PARTIE II — STRATÉGIE</strong>
+  <ul>
+    <li>6. Vision cible &amp; positionnement — Marque, storytelling, architecture de l'offre</li>
+    <li>7. Les 5 axes stratégiques — Identité, acquisition, partenariats, lancement, CRM</li>
+    <li>8. Cadrage budgétaire</li>
+  </ul>
+  <strong>PARTIE III — PLAN D'ACTION</strong>
+  <ul>
+    <li>9. Calendrier phasé</li>
+    <li>10. KPIs &amp; pilotage</li>
+    <li>11. Points de vigilance</li>
+  </ul>
+  <strong>ANNEXES</strong>
+  <ul>
+    <li>Glossaire — Pricing — Éléments en attente — Suggestions d'inspiration — Benchmark concurrentiel détaillé</li>
+  </ul>
+</div>
+
+<hr>
+
+<!-- PARTIE I -->
+<h1 class="part-title">PARTIE I — DIAGNOSTIC</h1>
+<p class="part-subtitle">Comprendre la situation avant d'agir.</p>
+<hr>
+
+<h2>1. Le projet Samma</h2>
+
+<h3>1.1 Présentation</h3>
+<p><strong>Samma</strong> est un projet de centre de bien-être innovant porté par deux fondatrices expertes, prévu pour ouvrir à <strong>Genève en septembre 2026</strong>. Le concept unique combine <strong>médecine traditionnelle chinoise (MTC)</strong> et <strong>biohacking</strong> moderne sur <strong>241 mètres carrés</strong> situés <strong>Rue du Rhône</strong>, au cœur du centre d'affaires genevois, répartis en trois espaces dédiés.</p>
+<p><strong>Oana</strong>, praticienne experte en médecine chinoise et seule représentante d'une lignée traditionnelle unique en Suisse, apporte une expertise rare.<br>
+<strong>Joëlle</strong>, également en formation en médecine chinoise.<br>
+L'équipe complète comprend <strong>5 collaborateurs</strong> (les 2 fondatrices + 3 salariés).</p>
+<p>L'approche holistique s'articule autour de deux piliers complémentaires :</p>
+<ul>
+  <li><strong>Pilier médecine chinoise</strong> : acupuncture, phytothérapie, ventouses, manipulation corporelle</li>
+  <li><strong>Pilier biohacking</strong> : HBOT (oxygénothérapie hyperbare), photobiomodulation, PEMF (champs électromagnétiques pulsés), aligné sur le protocole "Super Human Protocol" — <strong>5 machines de biohacking</strong></li>
+</ul>
+<p>L'offre s'enrichit de services complémentaires (<strong>breathwork, méditation, yoga</strong>).</p>
+<p>L'offre s'articule autour (1) de séances à la carte, (2) de programmes personnalisés ciblant des problématiques spécifiques : burn-out, troubles digestifs, maladies auto-immunes, (3) d'un membership.</p>
+
+<h3>1.2 Contexte actuel</h3>
+<p>Le projet se situe dans une <strong>phase de pré-lancement critique</strong> avec 7 mois pour atteindre le break-even à compter de l'ouverture en septembre 2026. Samma dispose d'une <strong>enveloppe budgétaire de 45 000 CHF</strong> (ventilation indicative : ~25 000 CHF création/branding, ~20 000 CHF stratégie/diffusion — à ajuster selon les priorités définies), accompagné par l'agence Harmonik pour l'identité de marque et la stratégie marketing.</p>
+<p><strong>Point clé — modèle budgétaire dynamique :</strong> L'enveloppe de 45 000 CHF couvre le <strong>socle stratégique incontournable</strong>. Au-delà, des <strong>options modulaires</strong> pourront être activées pour renforcer et optimiser la stratégie selon les besoins identifiés. Deux mécanismes de financement complémentaires sont possibles : (1) une <strong>stratégie par roulement</strong> post-ouverture, où le chiffre d'affaires mensuel alimente en continu les investissements marketing. (2) Un <strong>investissement additionnel</strong> si le potentiel le justifie. Le modèle budgétaire doit être donc <strong>évolutif</strong>, pas statique.</p>
+<p>Le positionnement premium est assumé avec des <strong>prestations à la carte entre 60 et 170 CHF/séance</strong> et des <strong>memberships entre 300 CHF/mois et 3 400 CHF/an</strong> (voir annexe Pricing).</p>
+<p>La <strong>capacité théorique maximale</strong> est estimée à <strong>60 patients/jour</strong> (30 médecine chinoise, 30 biohacking, 4 thérapies manuelles, 12-14 personnes pour méditation). Ce chiffre représente le <strong>plafond d'exploitation</strong> permettant de calculer le chiffre d'affaires maximal et, par dérivation, le <strong>coût d'acquisition client (CAC) maximum envisageable</strong> — il ne constitue pas un objectif opérationnel de remplissage.</p>
+
+<h3>1.3 Objectifs</h3>
+<p><strong>Objectif 1 — Réussir le lancement (septembre 2026)</strong><br>
+Ouvrir le centre avec une audience qualifiée constituée en amont, des premiers clients convertis dès J+1, et une notoriété initiale suffisante pour amorcer le bouche-à-oreille. Le lancement n'est pas un point de départ — c'est le point d'orgue d'une montée en puissance de 6 mois de teasing.</p>
+<p><strong>Objectif 2 — Pérenniser l'activité (break-even à 7 mois)</strong><br>
+Atteindre le seuil de rentabilité 7 mois après l'ouverture. Cet objectif mobilise simultanément l'<strong>acquisition</strong> de nouveaux clients, la <strong>fidélisation</strong> des premiers clients et la <strong>montée en gamme</strong> vers les programmes et memberships. Les indicateurs prioritaires : nombre de clients actifs/mois, panier moyen, taux de récurrence, taux de transformation séance → programme/membership.</p>
+<p><strong>Objectif 3 — Construire une marque déployable à l'international</strong><br>
+Faire de Samma une marque scalable dès le lancement — identité, contenu et modèle opérationnel conçus pour une expansion progressive vers Paris, Londres, Zurich, New York. La relation marque/fondatrices doit être structurée en conséquence : Samma existe comme entité propre, amplifiée par les fondatrices sans en être dépendante. Les revenus complémentaires (compléments alimentaires, formations en ligne, retraites) s'inscrivent dans cette logique d'upselling et de scalabilité à moyen terme.</p>
+
+<hr>
+
+<h2>2. Le marché genevois</h2>
+
+<h3>2.1 Dynamiques favorables</h3>
+<p>Le marché genevois du bien-être présente des <strong>dynamiques favorables</strong> pour Samma. L'analyse SEO révèle que <strong>80% des prospects sont suisses et 20% français</strong>, avec <strong>66% des recherches effectuées sur mobile</strong>. La grande majorité des recherches (environ <strong>66 à 80%</strong>) se font en français :</p>
+<ul>
+  <li>"Yoga Genève" >> "Yoga Geneva"</li>
+  <li>"Méditation Genève" >> "Meditation Geneva"</li>
+  <li>"Acupuncture Genève" >> "Acupuncture Geneva"</li>
+</ul>
+
+<p><strong>Décision linguistique [ACTÉ — CONFIRMÉ PAR L'AUDIT SEO] :</strong> Stratégie <strong>French-first</strong>. Le contenu francophone genevois sert pleinement les frontaliers français — pas de contenu spécifique pour eux. L'audit SEO confirme que le volume anglophone local est très faible : "acupuncture geneva" = 90 recherches/mois, seul keyword local EN avec du volume. Tous les autres termes locaux EN ("biohacking geneva", "chinese medicine geneva", "hbot geneva") = 0 volume. <strong>Décision arrêtée :</strong> quelques pages clés en anglais (homepage, services principaux) pour capter la communauté expat, sans déployer de stratégie de contenu EN parallèle.</p>
+
+<p>Le <strong>biohacking est en forte croissance mondiale</strong> et émerge progressivement en Suisse. Cette tendance s'inscrit dans une recherche croissante de <strong>solutions de santé préventive et d'optimisation des performances</strong>, particulièrement auprès d'une clientèle aisée et éduquée.</p>
+
+<p><strong>Données d'appui (Semrush + Google Trends, mars 2026) :</strong> Le terme "biohacking" affiche une tendance haussière mondiale nette depuis mi-2023, avec une accélération marquée en 2025 (Google Trends, mondial, 5 ans). Les volumes de recherche en France (1 900/mois) et en Allemagne (5 400/mois) sont 2 à 5x supérieurs à la Suisse (1 000/mois), signalant une demande latente qui va diffuser. <strong>Nuance importante :</strong> à Genève spécifiquement, les requêtes biohacking locales ("biohacking genève", "hbot genève", "photobiomodulation genève") affichent actuellement 0 volume de recherche. La demande locale est à créer — ce qui constitue à la fois une contrainte d'acquisition à court terme et une opportunité de positionnement first mover.</p>
+
+<h3>2.2 Concurrence directe</h3>
+<p>L'analyse concurrentielle révèle un <strong>paysage fragmenté</strong> avec des acteurs spécialisés :</p>
+<p><strong>Médecine chinoise traditionnelle :</strong></p>
+<ul>
+  <li><strong>Biomed MTC</strong> (centre-ville Genève) : 530 patients/semaine, approche très médicale et aseptisée</li>
+  <li><strong>Sinomedica</strong> : réseau de cabinets en Suisse, positionnement médical établi</li>
+  <li>Thérapeutes indépendants dispersés</li>
+</ul>
+<p><strong>Biohacking :</strong></p>
+<ul>
+  <li><strong>PowerCube</strong> et <strong>LedMed</strong> : acteurs spécialisés mais sans approche holistique</li>
+  <li>Centre de récupération sportive 4 étages en préparation (partenariat HUG)</li>
+</ul>
+
+<p><strong>Performance digitale concurrentielle (audit Semrush, 02/03/2026) :</strong></p>
+<p>Le paysage SEO révèle une hiérarchie claire dominée par Terre des Sens sur le segment massage (8 021 visites organiques/mois, rang Semrush 9 551) — un acteur sans chevauchement direct avec Samma. Sur le segment MTC et wellness intégratif, les forces en présence sont plus modestes :</p>
+
+<table>
+  <thead><tr><th>Acteur</th><th>Trafic org./mois</th><th>Tendance 6 mois</th><th>Note Google</th></tr></thead>
+  <tbody>
+    <tr><td>La Clinique Naturelle</td><td>2 142</td><td>-12%</td><td>4,8 (63 avis)</td></tr>
+    <tr><td>Biomed MTC</td><td>969</td><td><strong>Déclin</strong> (pic 1 693 → 969)</td><td>4,9 (428 avis)</td></tr>
+    <tr><td>Health Garden &amp; Wellness</td><td>349</td><td><strong>+85%</strong></td><td>4,9 (56 avis)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Trois enseignements structurants :</strong></p>
+<ol>
+  <li><strong>Biomed MTC est battable en SEO.</strong> Seulement 82 mots-clés indexés, trafic en déclin, aucune stratégie de contenu. Son avance réside dans sa notoriété (428 avis) et sa position historique, pas dans une infrastructure digitale solide.</li>
+  <li><strong>Les acteurs biohacking (PowerCube, LedMed, Sinomedica) sont quasi invisibles.</strong> PowerCube et Sinomedica affichent 0 trafic organique malgré leur présence physique. Zéro concurrence SEO sur ce segment.</li>
+  <li><strong>Aucun concurrent ne fait de content marketing par problématique.</strong> Tous dépendent à 35-73% de leur trafic de marque. Le trafic générique (problématiques santé, biohacking) n'est capté par personne — c'est l'angle d'attaque principal de Samma.</li>
+</ol>
+
+<p><strong>Health Garden &amp; Wellness</strong> est le concurrent émergent à surveiller : croissance +85% en 6 mois, positionnement MTC bilingue FR/EN, sur le même créneau que Samma.</p>
+
+<h3>2.3 Benchmark des pratiques digitales concurrentes</h3>
+<p><em>Analyse qualitative complémentaire — observation directe (02/03/2026)</em></p>
+<p>Cette analyse couvre 6 concurrents observés directement : Biomed MTC, Sinomedica, Health Garden &amp; Wellness, ReGeneva, La Clinique Naturelle et Namaka Longevity &amp; Wellbeing Center. Espace Lab a été exclu (centre d'analyses médicales, hors périmètre).</p>
+
+<blockquote>Le détail des données par concurrent (réseaux sociaux, contenu, Meta Ads, réservation, crédibilité, UX) est disponible en <strong>Annexe — Benchmark concurrentiel détaillé</strong>.</blockquote>
+
+<p><strong>Cinq enseignements clés du benchmark :</strong></p>
+<ol>
+  <li><strong>Réseaux sociaux non saturés.</strong> Tous les acteurs plafonnent entre 700 et 4 600 followers Instagram avec un engagement faible. Biomed MTC domine YouTube (25K abonnés). LinkedIn est inexploité par tous — levier ouvert pour la cible corporate.</li>
+  <li><strong>Personne ne fait de content marketing structuré orienté acquisition.</strong> Seul Biomed MTC a des pages par pathologie (non optimisées SEO). C'est le vide que Samma doit occuper en priorité.</li>
+  <li><strong>Le marché répond à la publicité payante.</strong> Les deux acteurs les plus établis (Biomed MTC : 77 pubs actives, Sinomedica : 34) maintiennent une pression Meta continue. Samma devra prévoir une enveloppe Meta Ads structurée dès le lancement.</li>
+  <li><strong>OneDoc est l'outil de référence</strong> (équivalent Doctolib). Y être référencé est un quick win de visibilité indépendant du SEO.</li>
+  <li><strong>Samma dispose d'un levier de différenciation fort sur le design</strong>, dans un marché où la qualité visuelle est quasi inexistante.</li>
+</ol>
+
+<h4>Synthèse des pratiques observées — applicabilité Samma</h4>
+<table>
+  <thead><tr><th>Pratique observée</th><th>Acteur(s) référent(s)</th><th>Applicabilité Samma</th></tr></thead>
+  <tbody>
+    <tr><td>Pages par pathologie développées</td><td>Biomed MTC</td><td><strong>Prioritaire</strong> — cœur du content marketing</td></tr>
+    <tr><td>Publicité Meta continue</td><td>Biomed MTC, Sinomedica</td><td><strong>Prioritaire</strong> — enveloppe dédiée au lancement</td></tr>
+    <tr><td>Référencement OneDoc</td><td>Biomed MTC, Health Garden</td><td><strong>Quick win</strong> — à activer dès le lancement</td></tr>
+    <tr><td>Agréments ASCA/RME mis en avant</td><td>Biomed MTC, Sinomedica</td><td><strong>Critique</strong> — conditionnel au statut en attente</td></tr>
+    <tr><td>Bons cadeaux &amp; offres saisonnières</td><td>La Clinique Naturelle, Namaka, Health Garden</td><td><strong>À intégrer</strong> — en version premium (édition limitée)</td></tr>
+    <tr><td>Quiz / questionnaire personnalisé + capture email</td><td>Namaka</td><td><strong>À intégrer</strong> — lead magnet principal</td></tr>
+    <tr><td>Section presse dédiée</td><td>Sinomedica, Namaka</td><td><strong>À prévoir</strong> — sur site et réseaux sociaux</td></tr>
+    <tr><td>Contenu YouTube tutoriel</td><td>Biomed MTC</td><td><strong>Option modulaire</strong> — à explorer post-lancement</td></tr>
+    <tr><td>Boutique en ligne</td><td>ReGeneva, Health Garden</td><td><strong>Option moyen terme</strong> — compléments alimentaires</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h3>2.4 Opportunités</h3>
+<p><strong>Positionnement unique :</strong> Samma est le <strong>seul acteur à combiner médecine chinoise et biohacking</strong> avec une approche de suivi holistique long terme. L'audit SEO confirme qu'aucun concurrent genevois n'est positionné sur le biohacking — ni en termes de présence digitale, ni en contenu. PowerCube, LedMed et Sinomedica affichent 0 trafic organique. Samma peut s'imposer comme la <strong>référence digitale francophone du biohacking à Genève</strong> dès le lancement.</p>
+
+<p><strong>Marché premium sous-exploité :</strong> La clientèle genevoise aisée (finance, organisations internationales) recherche des solutions haut de gamme personnalisées, segment peu adressé par la concurrence "aseptisée". L'audit SEO révèle un <strong>gisement de trafic considérable par problématique santé</strong> — burnout (10 200 recherches/mois en Suisse), endométriose (22 200), fibromyalgie (14 800), infertilité (110) — sur lequel aucun concurrent local ne produit de contenu. Une stratégie de content marketing par problématique permet de capter cette demande existante et d'amener le bon profil directement vers l'offre Samma.</p>
+
+<p><strong>Timing favorable &amp; avantage first mover :</strong> 6 mois de teasing permettent une montée en puissance progressive et une éducation du marché sur le biohacking. L'audit SEO révèle que les requêtes biohacking locales (Genève) sont encore à 0 volume, mais que les marchés FR et DE — 2 à 5x plus avancés en volume — et les tendances Google Trends mondiales (croissance nette depuis 2023, accélération en 2025) indiquent que cette demande va émerger en Suisse. Samma a une <strong>fenêtre de 12-18 mois pour s'imposer comme référence digitale biohacking</strong> avant que la concurrence s'organise. Chaque mois d'avance en matière d'indexation et de contenu compte.</p>
+
+<p><strong>Remboursement assurance complémentaire [EN ATTENTE] :</strong> Si les soins MTC d'Oana sont reconnus ASCA/RME, c'est un <strong>accélérateur de conversion majeur</strong> — "remboursé par votre complémentaire" est l'argument le plus puissant en Suisse romande. Si confirmé, la MTC devient la <strong>porte d'entrée naturelle</strong> du parcours client : le patient vient pour l'acupuncture (remboursée), découvre le biohacking, et souscrit un membership. La stratégie est conçue pour fonctionner indépendamment du remboursement, mais se trouve renforcée si celui-ci est confirmé.</p>
+
+<p><strong>Saisonnalité favorable :</strong> L'ouverture en septembre coïncide avec plusieurs temps forts : rentrée (nouvelles résolutions santé), Toussaint, Black Friday, Noël — autant d'opportunités de campagnes ciblées.</p>
+
+<h3>2.5 Menaces</h3>
+<p><strong>Réglementation stricte :</strong> Les contraintes de communication médicale, notamment sur Meta (interdiction des promesses de guérison), limitent les leviers marketing traditionnels et exposent à un risque concret : <strong>la suspension ou le blocage du compte publicitaire Meta</strong>. Un message mal formulé (promesse de résultat, terminologie médicale, avant/après) peut déclencher un refus de publicité, voire une restriction de compte permanente. Toute créa Meta devra faire l'objet d'une validation juridique préalable et d'un cadrage strict du copywriting.</p>
+<p><strong>Scepticisme médical :</strong> Le biohacking reste un domaine naissant non adopté par l'establishment médical, créant des freins à l'adoption.</p>
+<p><strong>Concurrence établie :</strong> Les acteurs existants bénéficient d'une forte notoriété locale et d'une base client fidélisée.</p>
+<p><strong>Barrière à l'entrée limitée :</strong> La combinaison MTC + biohacking n'est pas structurellement protégée — un concurrent comme Biomed MTC pourrait acquérir des machines HBOT. Le fossé concurrentiel repose sur des éléments plus subtils (voir section 4.1 — Avantages concurrentiels).</p>
+
+<hr>
+
+<h2>3. Les audiences cibles</h2>
+
+<h3>3.1 Personas</h3>
+<p>L'analyse révèle <strong>deux profils cibles idéaux</strong> représentant les versants masculin et féminin d'une même catégorie socio-professionnelle premium, et <strong>un profil complémentaire sceptique</strong> représentant le gros du trafic entrant réel.</p>
+
+<h4>Persona Martin — Cadre Finance (profil idéal)</h4>
+<p><strong>Profil :</strong> 40 ans, master finance, private banking à Genève, père de deux enfants</p>
+<p><strong>Lifestyle :</strong> Passionné de hip-hop, collectionneur de sneakers, geek du vintage japonais/new-yorkais, très connecté internationalement, amateur d'art, lecture et cinéma</p>
+<p><strong>Problématiques santé :</strong> Stress chronique, troubles digestifs, addictions, dépression, difficultés de gestion émotionnelle. Déjà suivi par plusieurs thérapeutes (fasciathérapeute, acupuncteur, psychothérapeute) avec une forte fidélité thérapeutique.</p>
+<p><strong>Canaux :</strong> Instagram (principal), YouTube, Spotify, LinkedIn modéré. Consomme Financial Times, Monocle, The Economist, Bilan.</p>
+<p><strong>Lieux fréquentés :</strong> Salle Holmes Place (Rue du Rhône), restaurants haut de gamme</p>
+
+<h4>Persona Alice — Cadre International (profil idéal)</h4>
+<p><strong>Profil :</strong> 40 ans, cadre ONU, très diplômée, expatriée à Genève depuis plusieurs années</p>
+<p><strong>Centres d'intérêt :</strong> Bien-être, santé, optimisation santé. Possède déjà des machines de biohacking personnelles, early adopter des technologies wellness.</p>
+<p><strong>Problématique principale :</strong> Infertilité et désir d'enfant, préoccupation quotidienne majeure</p>
+
+<h4>Persona Sophie — Sceptique Curieuse (profil complémentaire)</h4>
+<p><strong>Profil :</strong> 38 ans, cadre dans le secteur technologique ou juridique, résidente genevoise</p>
+<p><strong>Rapport au bien-être :</strong> Suit un médecin généraliste classique, pratique le yoga ou le Pilates occasionnellement. A entendu parler du biohacking via des podcasts ou des articles mais reste sceptique sur les promesses. N'a jamais consulté en médecine chinoise.</p>
+<p><strong>Comportement type :</strong> Recherche "acupuncture Genève" ou "stress chronique solutions naturelles" sur Google après une recommandation d'un(e) collègue. Découvre Samma, ne comprend pas immédiatement la proposition de valeur combinée MTC + biohacking. A besoin de contenu pédagogique accessible, de preuves tangibles (études, témoignages) et d'une offre d'entrée à faible engagement pour franchir le pas.</p>
+<p><strong>Freins spécifiques :</strong> Méfiance envers le marketing wellness ("trop beau pour être vrai"), besoin de validation scientifique, sensible au rapport qualité/prix pour un concept qu'elle ne connaît pas, compare activement avec son thérapeute actuel.</p>
+<p><strong>Intérêt stratégique :</strong> Sophie représente probablement le <strong>gros du trafic entrant</strong> — les personnes qui découvrent Samma par la recherche Google sans connaissance préalable du biohacking. La stratégie de contenu et le parcours de conversion doivent impérativement répondre à ce profil, pas seulement aux early adopters.</p>
+
+<blockquote>Martin et Alice sont les profils cibles idéaux. Sophie est un profil complémentaire indispensable. D'autres personas seront déclinés à l'issue des ateliers avec les fondatrices et de la validation terrain.</blockquote>
+
+<h4>Cibles secondaires potentielles</h4>
+<p>Les <strong>athlètes de moins de 30 ans</strong> avec pouvoir d'achat élevé et les <strong>CEOs en déplacement à Genève</strong> représentent des segments d'opportunité à explorer, mais nécessitent une validation de pertinence et d'accessibilité.</p>
+
+<h3>3.2 Attentes, freins et motivations communes</h3>
+<p><strong>Attentes partagées :</strong></p>
+<ul>
+  <li>Solutions holistiques et personnalisées</li>
+  <li>Expertise reconnue et approche scientifique</li>
+  <li>Suivi dans la durée avec résultats mesurables</li>
+  <li>Environnement premium et discret</li>
+  <li>Optimisation des performances (physiques/mentales)</li>
+</ul>
+<p><strong>Freins identifiés :</strong></p>
+<ul>
+  <li><strong>Méconnaissance du biohacking</strong> : nécessité de pédagogie importante (particulièrement pour le profil Sophie)</li>
+  <li><strong>Scepticisme médical</strong> : besoin de réassurance scientifique</li>
+  <li><strong>Complexité de l'offre</strong> : risque de confusion entre les différents services</li>
+  <li><strong>Investissement temps</strong> : programmes longs vs agenda chargé</li>
+  <li><strong>Prix d'entrée élevé</strong> : des prix élevés pour un concept inconnu constituent un saut de confiance important</li>
+</ul>
+<p><strong>Motivations clés :</strong></p>
+<ul>
+  <li>Recherche d'efficacité et d'optimisation</li>
+  <li>Approche préventive de la santé</li>
+  <li>Statut social et différenciation</li>
+  <li>Résolution de problématiques spécifiques non résolues</li>
+</ul>
+
+<h3>3.3 Parcours client projeté</h3>
+<p>Le parcours ci-dessous décrit le cheminement type d'un prospect depuis la découverte de Samma jusqu'à la fidélisation. Il s'applique aux trois personas avec des nuances : Martin et Alice entrent plus facilement en phase de considération (familiarité avec le wellness), tandis que Sophie nécessite davantage de pédagogie en amont.</p>
+
+<p><strong>Phase 1 — Découverte :</strong></p>
+<ol>
+  <li><strong>Prise de conscience</strong> : Problématique santé non résolue par approches traditionnelles</li>
+  <li><strong>Recherche d'information</strong> : Recherches Google, recommandations réseau, réseaux sociaux</li>
+  <li><strong>Évaluation des options</strong> : Comparaison avec thérapeutes existants, analyse coût/bénéfice</li>
+</ol>
+<p><strong>Phase 2 — Considération :</strong></p>
+<ol start="4">
+  <li><strong>Éducation</strong> : Compréhension du biohacking et de l'approche intégrative via contenu pédagogique</li>
+  <li><strong>Réassurance</strong> : Validation de l'expertise, témoignages, garanties</li>
+  <li><strong>Premier contact</strong> : Prise de rendez-vous consultation découverte via offre d'entrée accessible</li>
+</ol>
+<p><strong>Phase 3 — Conversion :</strong></p>
+<ol start="7">
+  <li><strong>Expérience initiale</strong> : Première séance et diagnostic personnalisé</li>
+  <li><strong>Programme personnalisé</strong> : Proposition de suivi adapté via la logique de Value Ladder — montée progressive en engagement</li>
+  <li><strong>Engagement</strong> : Souscription membership ou programme spécifique</li>
+</ol>
+<p><strong>Phase 4 — Fidélisation :</strong></p>
+<ol start="10">
+  <li><strong>Suivi régulier</strong> : Séances programmées et ajustements</li>
+  <li><strong>Montée en gamme</strong> : Compléments alimentaires, formations, retraites</li>
+  <li><strong>Ambassadeur</strong> : Recommandations dans le réseau professionnel/personnel via programme de referral structuré</li>
+</ol>
+
+<hr>
+
+<h2>4. État des lieux interne</h2>
+
+<h3>4.1 Avantages concurrentiels</h3>
+<p>Quatre <strong>avantages concurrentiels</strong> émergent de l'analyse :</p>
+<ol>
+  <li><strong>Expertise rare des fondatrices</strong> : Oana, seule représentante d'une lignée traditionnelle unique en Suisse, apporte une crédibilité technique inégalée. Relation patient forte et difficile à reproduire.</li>
+  <li><strong>Approche intégrative unique</strong> : Seul acteur combinant médecine chinoise et biohacking avec protocoles personnalisés sur le marché genevois.</li>
+  <li><strong>Espace signature</strong> : Esthétique, ambiance et atmosphère du lieu conçus comme uniques et singuliers — environnement chaleureux avec textures et créativité vs concurrence "aseptisée". Forte composante de fidélisation.</li>
+  <li><strong>Partenariats exclusifs [À DÉFINIR]</strong> : Des partenariats avec des acteurs importants du secteur sont envisagés comme barrière concurrentielle supplémentaire — à formaliser avec les fondatrices.</li>
+</ol>
+
+<h3>4.2 Ressources disponibles</h3>
+<ul>
+  <li>Enveloppe budgétaire : 45 000 CHF (ventilation indicative ~25K créa / ~20K stratégie, ajustable) + CA en roulement post-ouverture + possibilité d'investissement additionnel si justifié</li>
+  <li>Équipe complète : 5 collaborateurs, responsable relations presse, agence Harmonik, équipe design</li>
+  <li>Capacité théorique maximale : 60 patients/jour, 22 jours/mois (plafond pour calcul CA max et CAC max)</li>
+  <li>Fondatrices disposées à investir en acquisition payante au-delà du budget initial</li>
+</ul>
+
+<h3>4.3 Contraintes</h3>
+<ul>
+  <li><strong>Absence totale de présence digitale</strong> : pas de site web, réseaux sociaux, historique SEO</li>
+  <li><strong>Structure de coûts non définie [EN ATTENTE]</strong> : loyer, salaires, leasing machines et charges restent à chiffrer pour calculer la marge par client et le CAC maximum</li>
+  <li><strong>Réglementation stricte</strong> : contraintes communication médicale limitant les leviers marketing</li>
+  <li><strong>Statut assurance complémentaire [EN ATTENTE]</strong> : le remboursement ASCA/RME des soins MTC n'est pas encore éclairci</li>
+</ul>
+
+<h3>4.4 Maturité marketing</h3>
+<p>Samma présente un <strong>niveau de maturité marketing débutant</strong> :</p>
+<ul>
+  <li>Aucun dispositif digital existant</li>
+  <li>Personas définis mais non validés terrain</li>
+  <li>Stratégie de contenu conceptualisée mais non déployée</li>
+  <li>Budget alloué mais sans répartition optimisée</li>
+  <li>Aucun CRM, outil d'email marketing ou infrastructure de tracking en place</li>
+</ul>
+
+<hr>
+
+<h2>5. Synthèse du diagnostic</h2>
+
+<h3>La problématique centrale</h3>
+<p>La <strong>tension fondamentale</strong> de Samma réside dans l'<strong>articulation entre traditionnel et futuriste</strong>. Comment créer une cohérence de marque entre la médecine chinoise millénaire et le biohacking high-tech, tout en rendant cette offre complexe compréhensible et désirable pour une audience premium ?</p>
+
+<h3>Trois enjeux opérationnels</h3>
+<ol>
+  <li><strong>Enjeu de cohérence</strong> : Harmoniser deux univers a priori opposés dans une identité de marque unifiée</li>
+  <li><strong>Enjeu pédagogique</strong> : Éduquer le marché genevois sur le biohacking tout en valorisant l'expertise en médecine chinoise</li>
+  <li><strong>Enjeu de conversion</strong> : Transformer l'intérêt pour un concept novateur en engagement client premium (150-160 CHF/h), en utilisant une échelle de valeur progressive pour réduire le saut de confiance</li>
+</ol>
+<p>Ces trois enjeux conditionnent l'ensemble des recommandations stratégiques qui suivent.</p>
+
+<hr>
+
+<!-- PARTIE II -->
+<h1 class="part-title">PARTIE II — STRATÉGIE</h1>
+<p class="part-subtitle">Les décisions et orientations pour répondre au diagnostic.</p>
+<hr>
+
+<h2>6. Vision cible &amp; positionnement</h2>
+
+<h3>6.1 Positionnement de marque</h3>
+<p>Résoudre la tension traditionnel/futuriste par un positionnement <strong>"Médecine Intégrative d'Excellence"</strong> unifiant les deux approches sous une promesse de performance optimale.</p>
+
+<h3>6.2 Storytelling &amp; narration de marque [EN ATTENTE D'ATELIERS]</h3>
+<p>Les questions suivantes conditionnent l'ensemble de la communication et seront traitées dans le cadre d'<strong>ateliers dédiés</strong> avec les fondatrices (pilotés par l'associé) :</p>
+<ul>
+  <li><strong>Histoire d'origine</strong> : Pourquoi Oana et Joëlle ont-elles créé Samma ? Quel est le moment fondateur ?</li>
+  <li><strong>Le "why" (au sens Sinek)</strong> : Le rapport décrit le "what" (MTC + biohacking) et le "how" (centre holistique) mais le "why" reste à formuler.</li>
+  <li><strong>La tension comme récit</strong> : La tension MTC/biohacking pourrait être l'histoire elle-même — celle d'une praticienne qui découvre que sa pratique ancestrale et la science moderne convergent vers les mêmes vérités.</li>
+</ul>
+<p>Les marques premium se construisent sur un récit, pas sur un positionnement marketing. Ces éléments seront intégrés dans le rapport final à l'issue des ateliers.</p>
+
+<h3>6.3 Architecture de l'offre</h3>
+<p>Nous proposons une stratégie d'offre structurée selon une <strong>logique de Value Ladder</strong> — une échelle de valeur progressive allant du gratuit au premium :</p>
+
+<table>
+  <thead><tr><th>Palier</th><th>Description</th><th>Objectif</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Lead magnets</strong> (gratuit)</td><td>Quiz personnalisé, guides biohacking, livres blancs</td><td>Capturer l'email du visiteur</td></tr>
+    <tr><td><strong>Offre découverte</strong> [À DÉFINIR]</td><td>Première expérience à prix accessible</td><td>Abaisser la barrière d'entrée</td></tr>
+    <tr><td><strong>+ Offres saisonnières</strong></td><td>Éditions limitées pour les temps forts</td><td>Créer l'événement sans brader l'existant</td></tr>
+    <tr><td><strong>Séances à la carte</strong></td><td>MTC : 150–170 CHF · Biohacking : 60–130 CHF · Breathwork/Yoga : 20–40 CHF</td><td>Générer du chiffre d'affaires récurrent</td></tr>
+    <tr><td><strong>Programmes spécialisés</strong></td><td>Protocoles burn-out, digestif, auto-immun</td><td>Accompagnement long terme</td></tr>
+    <tr><td><strong>Membership mensuel</strong></td><td>CHF 300/mois — 5 crédits (1 crédit = 60 CHF) + méditation illimitée</td><td>Fidéliser avec engagement souple</td></tr>
+    <tr><td><strong>Membership annuel</strong></td><td>CHF 3 400/an — 60 crédits + méditation + conférences + option partage</td><td>Sécuriser les revenus long terme</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Principe clé :</strong> Pas de réductions sur les services existants. Les offres saisonnières sont des <strong>expériences éphémères à part entière</strong>, avec leur propre valeur (gift cards, coffrets). Elles ne sont pas présentées comme des promotions.</p>
+<p>La <strong>valeur ajoutée différenciante</strong> réside dans le <strong>suivi holistique et la centralisation</strong> : les patients trouvent en un lieu unique toutes les prestations nécessaires à la résolution de leurs problématiques.</p>
+
+<hr>
+
+<h2>7. Les 5 axes stratégiques</h2>
+
+<h3>Axe 1 — Créer une identité de marque intégrative premium</h3>
+<p><strong>Objectif :</strong> Résoudre la tension traditionnel/futuriste par un positionnement unifié. C'est le <strong>prérequis absolu</strong> avant tout déploiement marketing.</p>
+<p><strong>Actions prioritaires :</strong></p>
+<ul>
+  <li>Développer une plateforme de marque articulée autour du concept "Alliance de la sagesse millénaire et de l'innovation scientifique"</li>
+  <li>Créer une architecture d'offre en 3 piliers : Samma Tradition, Samma Innovation, Samma Intégration</li>
+  <li>Définir un territoire esthétique "Harmonie Moderne" fusionnant codes zen et high-tech épuré</li>
+  <li>Structurer la relation marque/fondatrices : marque autonome, amplifiée par les fondatrices via leurs comptes personnels</li>
+  <li>Mener les ateliers storytelling (histoire d'origine, "why", récit de marque) avec les fondatrices</li>
+</ul>
+<p><strong>Timeline :</strong> Mars-Mai 2026<br>
+<strong>KPI :</strong> Cohérence perçue de la marque (enquête qualitative)</p>
+
+<hr>
+
+<h3>Axe 2 — Déployer une stratégie d'acquisition multicanale</h3>
+<p><strong>Objectif :</strong> Construire la notoriété et générer des contacts qualifiés via un dispositif combinant digital organique, acquisition payante et canaux offline — optimisé mobile (66% des recherches) et centré sur la pédagogie.</p>
+
+<p><strong>SEO &amp; Site Web :</strong></p>
+<p>L'audit SEO (Semrush, 02/03/2026) a permis de définir une stratégie de mots-clés précise, structurée en 4 priorités :</p>
+
+<p><strong>Priorité 1 — MTC locale Genève (quick win, 0-6 mois)</strong><br>
+La porte d'entrée SEO la plus accessible et la plus immédiate. "Acupuncture genève" = 720 recherches/mois avec un KD de 12 (très accessible). Biomed MTC est en position 2 mais son trafic est en déclin et son infrastructure digitale est faible — il est délogeable. Onedoc.ch domine en position 1 (plateforme de RDV) : y être référencé est un quick win indépendant du SEO.</p>
+<ul>
+  <li>Pages de service MTC optimisées par type de soin (acupuncture, phytothérapie, ventouses)</li>
+  <li>Google Business Profile complet dès l'ouverture, avec collecte d'avis dès J+1</li>
+  <li>Inscription Onedoc.ch, local.ch, RME/EMR (crédibilité assurance complémentaire)</li>
+</ul>
+
+<p><strong>Priorité 2 — Content marketing par problématique (3-9 mois)</strong><br>
+Le gisement le plus puissant et le plus inexploité. Plus de 90 000 recherches/mois cumulées en Suisse sur des problématiques directement adressables par Samma. Aucun concurrent ne produit de contenu dédié. Structure recommandée : pages expertes "Comprendre [problème] / Ce que la médecine classique propose / Ce que la médecine intégrative apporte / L'approche Samma", avec sources scientifiques pour ranker face aux institutions médicales qui dominent les SERP mondiales.</p>
+<ul>
+  <li>Priorités contenu : burnout (10 200/mois), fatigue chronique (880), stress chronique (140), infertilité (110 — persona Alice), troubles digestifs (90), maladie auto-immune (1 000)</li>
+  <li>Rythme : 2-4 articles/mois, SEO-optimisés, liés aux services et au parcours de conversion</li>
+  <li>Ces pages servent aussi les séquences email et les lead magnets</li>
+</ul>
+
+<p><strong>Priorité 3 — Biohacking générique Suisse (6-12 mois)</strong><br>
+Des volumes modestes mais accessibles (biohacking 1 000/mois KD 34, photobiomodulation 590/mois KD 15, caisson hyperbare 260/mois KD 16). Aucun centre privé n'est positionné — les SERP sont occupées par des institutions (HUG, assurances). Guides éducatifs complets par technologie (HBOT, photobiomodulation, PEMF) avec crédibilisation scientifique.</p>
+
+<p><strong>Priorité 4 — Biohacking local Genève (12+ mois, stratégie first mover)</strong><br>
+Les requêtes "biohacking genève", "hbot genève", "photobiomodulation genève" sont à 0 volume aujourd'hui. Les pages doivent être créées et indexées dès le lancement du site — quand la demande émergera (tendance mondiale confirmée, volumes FR/DE 2-5x supérieurs), Samma sera déjà en place.</p>
+
+<p><strong>Stratégie French-first [CONFIRMÉE]</strong> — quelques pages clés en anglais suffisent pour la communauté expat.</p>
+
+<p><strong>Horizon de résultats :</strong> Le SEO ne produira pas de résultats significatifs au lancement (sept. 2026). Les priorités 1 et 2 peuvent générer des premiers résultats à 3-6 mois. L'acquisition payante et les partenariats offline compensent pendant cette période. Le SEO est un investissement structurel qui construit l'autorité de domaine pour les 3-5 prochaines années.</p>
+
+<p><strong>Social Media Organique :</strong></p>
+<ul>
+  <li>Lancer 3 comptes Instagram : @samma_geneva (nom indicatif) + comptes personnels fondatrices</li>
+  <li>Déployer une stratégie de contenu 40% pédagogie / 30% coulisses / 20% expertise / 10% lifestyle</li>
+  <li>Approche content-first : produire du contenu vidéo et photo en masse comme banque de contenus</li>
+  <li>Positionnement éditorial et stratégie vidéo à définir après finalisation du branding</li>
+  <li>Objectif : 1 000 followers @samma_geneva au lancement, 3 000 followers après 6 mois d'ouverture</li>
+</ul>
+
+<p><strong>UX &amp; Conversion :</strong></p>
+<ul>
+  <li>Implémenter un système de réservation en ligne personnalisé (Calendly ou alternative) — deux impératifs : performance/flexibilité et personnalisation complète à l'esthétique Samma</li>
+  <li>Créer des parcours guidés par problématique (stress, infertilité, performance)</li>
+  <li>Développer un quiz de recommandation personnalisée conçu comme <strong>outil de capture de contacts</strong> (email)</li>
+  <li>Déployer des lead magnets complémentaires : guides téléchargeables, livres blancs biohacking</li>
+</ul>
+
+<p><strong>Acquisition payante (budget dynamique, financé par le CA post-ouverture) :</strong></p>
+<ul>
+  <li>Meta Ads pour le ciblage démographique premium (cadres finance, organisations internationales)</li>
+  <li>Campagnes calées sur les temps forts saisonniers :
+    <ul>
+      <li><strong>Septembre</strong> — rentrée : reprise en main de sa santé, nouvelles résolutions</li>
+      <li><strong>Toussaint</strong> — début d'automne, baisse d'énergie, besoin de bien-être</li>
+      <li><strong>Black Friday</strong> — packages découverte en édition limitée</li>
+      <li><strong>Noël</strong> — gift cards, coffrets bien-être, offres saisonnières exclusives</li>
+    </ul>
+  </li>
+  <li>Pas de promotions ni de réductions sur les services existants : uniquement des <strong>offres saisonnières éphémères</strong> présentées comme éditions limitées</li>
+</ul>
+
+<p><strong>Timeline :</strong> Mars-décembre 2026<br>
+<strong>Pilotage :</strong> Test &amp; learn — les objectifs chiffrés (visiteurs/mois, contacts qualifiés/mois, coût par contact par canal) seront définis après les premières itérations et ajustés en continu</p>
+
+<p><strong>Note sur Google Ads :</strong> Les requêtes biohacking locales étant à 0 volume, Google Ads sur ces termes serait inefficace. Sur les requêtes MTC locales ("acupuncture genève"), le CPC est de 1,71 CHF avec une compétition modérée — à évaluer ponctuellement si le SEO organique tarde à décoller. Pas de priorité à ce stade dans le budget.</p>
+
+<hr>
+
+<h3>Axe 3 — Développer les partenariats &amp; le réseau offline</h3>
+<p><strong>Objectif :</strong> Pour une cible premium genevoise, le lien humain, le networking et le bouche-à-oreille sont fondamentaux. Une stratégie 100% digitale est insuffisante.</p>
+
+<p><strong>Partenariats B2B / corporate :</strong></p>
+<ul>
+  <li>Programmes de bien-être en entreprise ciblant banques, ONG, organisations internationales</li>
+  <li>Offres corporate sur-mesure (séances découverte pour collaborateurs, conférences bien-être)</li>
+</ul>
+<p><strong>Partenariats médicaux :</strong></p>
+<ul>
+  <li>Réseau de médecins référents : généralistes, gynécologues (profil Alice/infertilité), médecins du sport</li>
+  <li>Protocoles de référencement croisé</li>
+</ul>
+<p><strong>Partenariats lieux physiques :</strong></p>
+<ul>
+  <li>Présence dans les lieux fréquentés par la cible : Holmes Place, hôtels 5 étoiles, clubs privés</li>
+  <li>Partenariats croisés, événements conjoints</li>
+</ul>
+<p><strong>Partenariats exclusifs [À DÉFINIR] :</strong></p>
+<ul>
+  <li>Partenariats avec des acteurs importants du secteur comme barrière concurrentielle — à formaliser avec les fondatrices</li>
+</ul>
+
+<p><strong>Programme de referral / bouche-à-oreille structuré :</strong></p>
+<ul>
+  <li>Concevoir un mécanisme de referral <strong>cohérent avec le positionnement premium</strong> : pas de codes promo agressifs, mais des mécanismes élégants (invitation VIP, accès privilégié, expérience partagée)</li>
+  <li>Intégré dans l'expérience client plutôt qu'ajouté artificiellement</li>
+  <li>Le referral doit renforcer l'image Samma, pas la dégrader</li>
+</ul>
+
+<p><strong>Communauté exclusive / club privé [À EXPLORER] :</strong></p>
+<ul>
+  <li>Créer une <strong>communauté Samma</strong> réservée aux membres et patients réguliers, fonctionnant comme un club privé premium</li>
+  <li>Accès à du contenu exclusif (conférences privées, masterclasses bien-être, avant-premières sur les nouvelles technologies)</li>
+  <li>Événements réservés aux membres : soirées thématiques, rencontres avec des experts invités, retraites en petit comité</li>
+  <li>Effet réseau : les membres deviennent des ambassadeurs naturels dans leurs cercles professionnels et personnels</li>
+  <li>Renforce la <strong>perception d'exclusivité</strong> et la fidélisation long terme — cohérent avec la cible premium genevoise (finance, organisations internationales) habituée aux clubs privés</li>
+  <li>Format et mécaniques à définir avec les fondatrices — peut démarrer simple (groupe privé, newsletter exclusive) et se structurer progressivement</li>
+</ul>
+
+<p><strong>Timeline :</strong> Mars-décembre 2026<br>
+<strong>KPI :</strong> Nombre de clients acquis via partenariats et referral</p>
+
+<hr>
+
+<h3>Axe 4 — Orchestrer le teasing pré-lancement et le lancement événementiel</h3>
+<p><strong>Objectif :</strong> Les 6 mois avant l'ouverture sont un actif stratégique majeur. Un teasing bien orchestré crée l'attente, légitime l'expertise et permet d'arriver au jour J avec une audience qualifiée, une liste de contacts active et un bouche-à-oreille déjà amorcé. La conférence de novembre 2026 sert de point d'orgue post-lancement.</p>
+
+<p><strong>Phase 1 — Teasing "Les coulisses" (mars-août) :</strong></p>
+<ul>
+  <li>Lancement des comptes sociaux avec du contenu "en construction" : coulisses du chantier, choix des matériaux, arrivée des machines, ambiance du lieu en devenir</li>
+  <li>Interviews fondatrices : parcours, vision, motivations — pour humaniser la marque et construire le "why" avant le "what"</li>
+  <li>Contenu pédagogique progressif : introduction au biohacking, démystification de la médecine chinoise, mise en lumière des convergences entre les deux approches</li>
+  <li>Objectif : constituer une <strong>première base de followers et de contacts email</strong> avant l'intensification estivale</li>
+</ul>
+<p><strong>Phase 2 — Teasing "L'expertise" (juin-août) :</strong></p>
+<ul>
+  <li>Intensification du rythme de publication (5 posts/semaine)</li>
+  <li>Production de contenu vidéo et photo en masse : démonstrations des technologies, mini-séances filmées, témoignages d'experts partenaires</li>
+  <li>Pédagogie approfondie : séries de contenu thématiques (stress, performance, récupération, infertilité) avec crédibilisation scientifique</li>
+  <li>Activation de la <strong>liste d'attente</strong> : formulaire d'inscription "soyez les premiers" avec contreparties exclusives (accès prioritaire, invitation inauguration)</li>
+  <li>Countdown et build-up vers l'ouverture de septembre</li>
+</ul>
+<p><strong>Phase 3 — Lancement (septembre) :</strong></p>
+<ul>
+  <li>Événement d'inauguration premium (sur invitation) : expérience immersive dans le lieu, démonstrations live, rencontre avec les fondatrices</li>
+  <li>Relations presse via responsable dédié : dossier de presse, invitations médias locaux et spécialisés wellness</li>
+  <li>Contenu de lancement : vidéo de présentation du centre, premiers témoignages, visite virtuelle</li>
+</ul>
+<p><strong>Phase 4 — Amplification (octobre-décembre) :</strong></p>
+<ul>
+  <li>Conférence partenaires (novembre 2026)</li>
+  <li>Témoignages premiers clients, études de cas</li>
+  <li>Campagnes saisonnières sur les temps forts (Toussaint, Black Friday, Noël)</li>
+  <li>Premiers bilans de performance et ajustements</li>
+</ul>
+
+<p><strong>Stratégie influenceurs [À DÉFINIR — SOCLE OU OPTION MODULAIRE] :</strong><br>
+Le marketing d'influence a sa place dans le dispositif — la question est de définir s'il relève du <strong>socle incontournable</strong> ou des <strong>options modulaires</strong> selon le budget. Pistes à explorer :</p>
+<ul>
+  <li><strong>Micro-influenceurs wellness genevois</strong> : profils locaux avec audience qualifiée (5K-50K followers), crédibles et engagés — potentiellement plus efficaces que des macro-influenceurs</li>
+  <li><strong>Activation pré-lancement</strong> : invitations exclusives pendant la phase de teasing, avant-premières, accès coulisses</li>
+  <li><strong>Activation post-lancement</strong> : séances offertes en échange de contenu authentique (pas de script imposé), témoignages vidéo</li>
+  <li><strong>Professionnels de santé / experts bien-être</strong> comme relais de crédibilité (profil différent de l'influenceur lifestyle classique)</li>
+  <li>Format, budget et sélection des profils à définir ensemble — la stratégie doit rester cohérente avec le positionnement premium (pas de partenariats de masse)</li>
+</ul>
+<p>La limitation budgétaire ne nous permet pas, à date, d'envisager cet axe dans la stratégie de lancement.</p>
+
+<p><strong>Timeline :</strong> Mars-décembre 2026<br>
+<strong>KPI :</strong> Taille de la liste d'attente pré-lancement, nombre de premiers clients acquis dans les 3 mois post-ouverture</p>
+
+<hr>
+
+<h3>Axe 5 — Déployer l'infrastructure CRM &amp; email marketing</h3>
+<p><strong>Objectif :</strong> Mettre en place l'infrastructure technique indispensable pour capturer les contacts, les convertir et fidéliser les clients. Les fondatrices n'ont pas prévu de CRM — l'équipe marketing est convaincue que c'est un <strong>enjeu capital et incontournable</strong>.</p>
+
+<p><strong>CRM [À SÉLECTIONNER] :</strong></p>
+<ul>
+  <li>Choix et déploiement d'un CRM adapté (outil à sélectionner ensemble)</li>
+  <li>Chaque contact entrant tagué avec sa source dès le premier point de contact</li>
+  <li>Gestion de la liste d'attente (en cas de saturation de capacité — renforce la perception premium)</li>
+</ul>
+
+<p><strong>Email marketing :</strong></p>
+<ul>
+  <li><strong>Newsletter</strong> : contenu régulier pour la base de contacts (pédagogie, actualités Samma, conseils bien-être)</li>
+  <li><strong>Séquences automatisées de conversion</strong> : accompagnement progressif des contacts capturés via quiz, guides et lead magnets</li>
+  <li><strong>Séquences post-réservation</strong> : confirmation, préparation de la séance, anticipation de l'expérience</li>
+  <li><strong>Séquences post-séance</strong> : feedback, suivi personnalisé, montée en gamme vers programmes et memberships</li>
+</ul>
+
+<p><strong>Tracking &amp; attribution :</strong></p>
+<ul>
+  <li><strong>Google Analytics 4</strong> : tracking du trafic et du comportement utilisateur</li>
+  <li><strong>Google Search Console</strong> : suivi des performances SEO</li>
+  <li><strong>UTM tracking</strong> sur tous les liens marketing</li>
+  <li><strong>Codes par canal</strong> : codes uniques par source (partenaire, influenceur, campagne)</li>
+  <li><strong>Question "Comment nous avez-vous connu ?"</strong> intégrée au formulaire de réservation en ligne et à l'accueil physique</li>
+  <li>Combinaison déclaratif + digital pour une attribution à ~80% de fiabilité</li>
+</ul>
+
+<p><strong>Mécanisme de liste d'attente (en cas de saturation) :</strong></p>
+<ul>
+  <li>Animation de communauté pour maintenir le lien avec les prospects en attente</li>
+  <li>Contenu exclusif pour les personnes en liste d'attente</li>
+  <li>Piste à explorer : formations en ligne pour monétiser l'expertise au-delà de la capacité physique du centre</li>
+</ul>
+
+<p><strong>Timeline :</strong> Mars-mai 2026 (mise en place), puis continu<br>
+<strong>KPI :</strong> Taux de conversion contact → client, taux d'ouverture emails</p>
+
+<hr>
+
+<h2>8. Cadrage budgétaire</h2>
+<p>La stratégie est conçue en <strong>deux niveaux</strong> :</p>
+<p><strong>Socle incontournable :</strong> Les éléments indispensables au lancement réussi, dimensionnés pour tenir dans l'enveloppe de <strong>45 000 CHF</strong>. La répartition détaillée entre les postes (branding, site web, contenu, CRM, social, etc.) sera définie dans un plan opérationnel dédié, après priorisation conjointe des axes stratégiques.</p>
+<p><strong>Options modulaires :</strong> Des leviers complémentaires (stratégie influenceurs, communauté exclusive, acquisition payante renforcée, stratégie de contenu étendue, etc.) activables au-delà de l'enveloppe initiale, financés par investissement additionnel et/ou par le CA en roulement post-ouverture. Chaque option sera chiffrée séparément avec son impact attendu.</p>
+
+<hr>
+
+<!-- PARTIE III -->
+<h1 class="part-title">PARTIE III — PLAN D'ACTION</h1>
+<p class="part-subtitle">Passer de la stratégie à l'exécution.</p>
+<hr>
+
+<h2>9. Calendrier phasé</h2>
+
+<p><strong>Phase 1 — Fondations (Mars-Mai 2026) :</strong></p>
+<ol>
+  <li>Finalisation plateforme de marque, identité visuelle et ateliers storytelling</li>
+  <li>Développement site web mobile-first avec SEO technique (French-first, architecture par problématiques)</li>
+  <li>Choix et déploiement du CRM et de l'outil de réservation</li>
+  <li>Création comptes sociaux et premiers contenus de teasing</li>
+  <li><span class="strikethrough">Audit concurrentiel et SEO</span> <strong>[RÉALISÉ le 02/03/2026]</strong> — conclusions intégrées dans ce rapport</li>
+  <li>Mise en place du tracking (GA4, Search Console, UTM)</li>
+  <li>Inscription Onedoc.ch, local.ch, RME/EMR, Google Business Profile</li>
+</ol>
+
+<p><strong>Phase 2 — Construction (Juin-Août 2026) :</strong></p>
+<ol>
+  <li>Intensification production de contenu en masse (vidéo + photo) — 5 posts/semaine</li>
+  <li>Déploiement stratégie SEO avec 30 pages de contenu : pages MTC locales + articles par problématique (burnout, fatigue, infertilité, troubles digestifs, maladies auto-immunes) + guides biohacking génériques</li>
+  <li>Optimisation système de réservation et parcours conversion</li>
+  <li>Activation des premiers partenariats offline (B2B, médicaux, lieux physiques)</li>
+  <li>Conception du programme de referral premium</li>
+  <li>Déploiement des séquences email automatisées</li>
+  <li>Préparation événement de lancement</li>
+  <li>Définition de la stratégie d'acquisition payante (Google Ads, Meta Ads)</li>
+</ol>
+
+<p><strong>Phase 3 — Lancement (Septembre-Décembre 2026) :</strong></p>
+<ol>
+  <li>Activation de tous les canaux pour l'ouverture (organique + publicité payante)</li>
+  <li>Lancement des campagnes payantes sur les temps forts (rentrée, Toussaint, Black Friday, Noël)</li>
+  <li>Déploiement des offres saisonnières en édition limitée et gift cards</li>
+  <li>Suivi performance et optimisations temps réel</li>
+  <li>Collecte témoignages et ajustements offre</li>
+  <li>Activation du programme de referral</li>
+  <li>Déploiement stratégies fidélisation et montée en gamme</li>
+</ol>
+
+<hr>
+
+<h2>10. KPIs &amp; pilotage</h2>
+<p><strong>Philosophie de pilotage : test &amp; learn par itération.</strong> Les indicateurs ci-dessous constituent un cadre de mesure, pas des promesses de performance. Les objectifs chiffrés seront calibrés à partir des premiers résultats observés, puis optimisés en continu par itérations successives. La réallocation budgétaire entre canaux se fera dynamiquement en fonction des performances réelles constatées.</p>
+
+<p><strong>Indicateurs d'acquisition (priorité 1) :</strong></p>
+<ul>
+  <li>Nombre de nouveaux clients/mois : cible de 100 clients à 3 mois</li>
+  <li>Coût d'acquisition client (CAC) : à définir une fois les coûts fixes et variables établis</li>
+</ul>
+<p><strong>Indicateurs de notoriété :</strong></p>
+<ul>
+  <li>Trafic site web (visiteurs organiques/mois)</li>
+  <li>Followers Instagram @samma_geneva</li>
+  <li>Positionnement SEO sur les mots-clés prioritaires</li>
+</ul>
+<p><strong>Indicateurs de conversion :</strong></p>
+<ul>
+  <li>Taux de conversion site web (visiteur → contact)</li>
+  <li>Panier moyen</li>
+  <li>Taux de transformation séance → programme</li>
+</ul>
+<p><strong>Indicateurs CRM &amp; email :</strong></p>
+<ul>
+  <li>Taux de conversion contact → client</li>
+  <li>Taux d'ouverture et de clic des emails</li>
+  <li>Nombre de contacts capturés via quiz et lead magnets</li>
+</ul>
+<p><strong>Indicateurs referral &amp; offline :</strong></p>
+<ul>
+  <li>Nombre de clients acquis via bouche-à-oreille et partenariats</li>
+  <li>Nombre de partenariats actifs</li>
+</ul>
+
+<hr>
+
+<h2>11. Points de vigilance</h2>
+<ol>
+  <li><strong>Réglementation médicale</strong> : Validation juridique de tous les messages avant diffusion</li>
+  <li><strong>Complexité de l'offre</strong> : Tests utilisateurs réguliers pour valider la compréhension</li>
+  <li><strong>Concurrence</strong> : Veille active sur les nouveaux entrants (centre 4 étages HUG). Surveiller en particulier <strong>Health Garden &amp; Wellness</strong> (+85% de trafic en 6 mois, même créneau MTC + anglophone) et <strong>ReGeneva</strong> (+32%, dynamique forte). Biomed MTC est en déclin SEO mais conserve une avance de notoriété (428 avis) — la collecte d'avis Samma dès l'ouverture est un impératif.</li>
+  <li><strong>Budget</strong> : Suivi mensuel des performances par canal pour réallocation dynamique (approche test &amp; learn)</li>
+  <li><strong>Validation du concept MTC + biohacking</strong> : Recommander des interviews prospects (type Martin/Alice/Sophie) pour valider l'appétence marché. Envisager un scénario de lancement progressif (MTC d'abord, biohacking ensuite) comme plan B</li>
+  <li><strong>Saturation de capacité</strong> : Prévoir un mécanisme de liste d'attente dès le lancement pour anticiper une montée en charge rapide</li>
+  <li><strong>Positionnement premium vs saisonnalité</strong> : Ne jamais brader les services existants — exploiter les temps forts uniquement via des offres saisonnières exclusives (éditions limitées)</li>
+</ol>
+
+<hr>
+
+<!-- ANNEXES -->
+<h1 class="part-title">ANNEXES</h1>
+<hr>
+
+<h2>Pricing</h2>
+
+<h3>Séances à la carte</h3>
+<table>
+  <thead><tr><th>Prestation</th><th>Tarif</th><th>Durée</th></tr></thead>
+  <tbody>
+    <tr><td>Acupuncture — consultation initiale</td><td>CHF 160.-</td><td>45 min</td></tr>
+    <tr><td>Acupuncture — suivi</td><td>CHF 150.-</td><td>45 min</td></tr>
+    <tr><td>Herbal medicine — consultation initiale</td><td>CHF 170.-</td><td>60 min</td></tr>
+    <tr><td>Herbal medicine — suivi</td><td>CHF 160.-</td><td>45+ min</td></tr>
+    <tr><td>Médecine fonctionnelle &amp; nutrition</td><td>CHF 160.-</td><td>60 min</td></tr>
+    <tr><td>Fasciathérapie</td><td>CHF 160.-</td><td>60 min</td></tr>
+    <tr><td>Photobiomodulation / PEMF</td><td>CHF 60.-</td><td>30 min</td></tr>
+    <tr><td>Oxygénothérapie hyperbare (HBOT)</td><td>CHF 130.-</td><td>60 min</td></tr>
+    <tr><td>Breathwork / Yoga Nidra</td><td>CHF 20.- à 40.-</td><td>30–60 min</td></tr>
+  </tbody>
+</table>
+
+<h3>Memberships</h3>
+<p><strong>Membership annuel — CHF 3 400.-</strong></p>
+<ul>
+  <li>60 crédits à utiliser sur l'année</li>
+  <li>Accès illimité aux séances de méditation</li>
+  <li>Accès anticipé aux conférences</li>
+  <li>Option de partage de crédits avec un proche</li>
+  <li><em>Offre fondateur (50 premiers membres) : CHF 3 000.- + 20% sur les compléments alimentaires</em></li>
+</ul>
+<p><strong>Membership mensuel — CHF 300.-/mois</strong></p>
+<ul>
+  <li>5 crédits par mois (1 crédit = CHF 60.-)</li>
+  <li>Accès illimité aux séances de méditation</li>
+  <li><em>Exemple 5 crédits : 1x HBOT + 1x Photobiomodulation + 1x PEMF + 1x Yoga Nidra + 1x Breathwork</em></li>
+</ul>
+
+<hr>
+
+<h2>Glossaire</h2>
+<table>
+  <thead><tr><th>Terme</th><th>Explication</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Biohacking</strong></td><td>Utilisation de technologies et techniques scientifiques pour optimiser les performances du corps (récupération, énergie, longévité)</td></tr>
+    <tr><td><strong>Break-even</strong></td><td>Seuil de rentabilité — le moment où les revenus couvrent les dépenses</td></tr>
+    <tr><td><strong>B2B</strong></td><td>Business to Business — relations commerciales entre entreprises</td></tr>
+    <tr><td><strong>CAC</strong></td><td>Coût d'acquisition client — combien il faut investir en marketing pour obtenir un nouveau client</td></tr>
+    <tr><td><strong>Content-first</strong></td><td>Approche qui consiste à produire du contenu (vidéos, articles, photos) en grande quantité pour constituer une réserve réutilisable</td></tr>
+    <tr><td><strong>CRM</strong></td><td>Customer Relationship Management — outil logiciel pour gérer les contacts, suivre les interactions et automatiser les relances</td></tr>
+    <tr><td><strong>Google My Business</strong></td><td>Fiche d'établissement Google permettant d'apparaître dans les résultats de recherche locaux et sur Google Maps</td></tr>
+    <tr><td><strong>HBOT</strong></td><td>Oxygénothérapie hyperbare — thérapie consistant à respirer de l'oxygène pur dans une chambre pressurisée</td></tr>
+    <tr><td><strong>KPI</strong></td><td>Key Performance Indicator — indicateur chiffré permettant de mesurer l'atteinte d'un objectif</td></tr>
+    <tr><td><strong>Lead / Contact qualifié</strong></td><td>Personne ayant manifesté un intérêt (laissé son email, rempli un formulaire) susceptible de devenir client</td></tr>
+    <tr><td><strong>Lead magnet</strong></td><td>Contenu gratuit (guide, quiz, livre blanc) offert en échange de l'email du visiteur — outil de capture de contacts</td></tr>
+    <tr><td><strong>MTC</strong></td><td>Médecine traditionnelle chinoise</td></tr>
+    <tr><td><strong>Nurturing</strong></td><td>Accompagnement progressif d'un contact par des emails ciblés pour le faire évoluer vers l'achat</td></tr>
+    <tr><td><strong>PEMF</strong></td><td>Thérapie par champs électromagnétiques pulsés — technologie de biohacking pour la récupération et la régénération cellulaire</td></tr>
+    <tr><td><strong>Referral</strong></td><td>Système de recommandation / parrainage par lequel un client existant amène de nouveaux clients</td></tr>
+    <tr><td><strong>SEO</strong></td><td>Search Engine Optimization — techniques pour apparaître dans les premiers résultats Google naturellement (sans payer de publicité)</td></tr>
+    <tr><td><strong>Test &amp; learn</strong></td><td>Méthode itérative : on teste une action, on mesure les résultats, on ajuste, et on recommence</td></tr>
+    <tr><td><strong>Upselling</strong></td><td>Proposition de services complémentaires ou de gamme supérieure à un client existant</td></tr>
+    <tr><td><strong>UTM tracking</strong></td><td>Paramètres ajoutés aux liens (URLs) pour identifier d'où vient chaque visiteur (quelle campagne, quel canal)</td></tr>
+    <tr><td><strong>Value Ladder</strong></td><td>Échelle de valeur — structuration de l'offre en paliers progressifs, du gratuit (premier contact) au premium (engagement long terme)</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Éléments en attente de décision</h2>
+<table>
+  <thead><tr><th>Élément</th><th>Statut</th><th>Dépendance</th></tr></thead>
+  <tbody>
+    <tr><td>Storytelling &amp; "why" de marque</td><td>En attente d'ateliers</td><td>Ateliers fondatrices</td></tr>
+    <tr><td>Stratégie anglophone</td><td><strong>ACTÉ</strong> — French-first confirmé. Quelques pages EN clés suffisent.</td><td>Audit SEO réalisé le 02/03/2026</td></tr>
+    <tr><td>Remboursement ASCA/RME</td><td>En attente de confirmation</td><td>Fondatrices</td></tr>
+    <tr><td>Structure de coûts (loyer, salaires, leasing)</td><td>En attente de chiffrage</td><td>Fondatrices</td></tr>
+    <tr><td>Choix du CRM</td><td>À sélectionner</td><td>Équipe marketing</td></tr>
+    <tr><td>Offre découverte (format, prix)</td><td>À définir</td><td>Ateliers fondatrices</td></tr>
+    <tr><td>Partenariats exclusifs</td><td>À explorer</td><td>Fondatrices</td></tr>
+    <tr><td>Stratégie influenceurs (socle ou option)</td><td>À définir</td><td>Priorisation budgétaire</td></tr>
+    <tr><td>Communauté exclusive / club privé</td><td>À explorer</td><td>Fondatrices + équipe marketing</td></tr>
+    <tr><td>Ventilation budgétaire détaillée</td><td>À définir</td><td>Priorisation conjointe des axes</td></tr>
+    <tr><td>Personas complémentaires</td><td>À développer</td><td>Ateliers + validation terrain</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Suggestions d'inspiration</h2>
+<table>
+  <thead><tr><th>Site</th><th>Lien</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Mave Health</strong></td><td><a href="https://www.mavehealth.com/" target="_blank">mavehealth.com</a></td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>Annexe — Benchmark concurrentiel détaillé</h2>
+<p><em>Données brutes de l'analyse qualitative — observation directe (02/03/2026)</em></p>
+
+<h4>Présence sociale et engagement</h4>
+<table>
+  <thead><tr><th>Acteur</th><th>Instagram (followers / posts)</th><th>Facebook</th><th>YouTube</th></tr></thead>
+  <tbody>
+    <tr><td>Biomed MTC</td><td>2 350 / 183</td><td>1 100</td><td><strong>25 000 abonnés / 5 146 vidéos</strong></td></tr>
+    <tr><td>Sinomedica</td><td>2 350 / 360</td><td>4 000</td><td>40 abonnés / 20 vidéos</td></tr>
+    <tr><td>Health Garden</td><td>740 / —</td><td>200</td><td>—</td></tr>
+    <tr><td>ReGeneva</td><td><strong>4 600 / 660</strong></td><td>900</td><td>1 900 / 80 vidéos</td></tr>
+    <tr><td>La Clinique Naturelle</td><td>2 300 / 250</td><td>900</td><td>2 000 / 25 vidéos</td></tr>
+    <tr><td>Namaka</td><td>2 200 / 246</td><td>127</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Observations :</strong></p>
+<ul>
+  <li>L'ensemble des acteurs plafonne entre 700 et 4 600 followers Instagram avec un engagement très faible — le marché est non saturé.</li>
+  <li><strong>Biomed MTC domine YouTube</strong> avec 25 000 abonnés acquis sur des contenus tutoriels accessibles (massage des yeux, Qi Gong, automassage) ayant dépassé les 100 000 vues.</li>
+  <li><strong>ReGeneva est le compte Instagram le plus développé</strong> (4 600 followers, 660 publications, mix pédagogique dominant), malgré un positionnement médecine esthétique peu concurrent avec Samma.</li>
+  <li>LinkedIn est quasi inexistant pour tous les acteurs — levier non adressé pour la cible corporate genevoise.</li>
+</ul>
+
+<h4>Stratégie de contenu</h4>
+<table>
+  <thead><tr><th>Acteur</th><th>Mix éditorial</th><th>Régularité</th><th>Blog/Articles</th></tr></thead>
+  <tbody>
+    <tr><td>Biomed MTC</td><td>Pédagogie + promo + culturel</td><td>Régulier, multiplateforme</td><td>Pages par pathologie très étoffées ("Votre Santé")</td></tr>
+    <tr><td>Sinomedica</td><td>Pédagogie light</td><td>Rare (1 post/2 mois)</td><td>Communiqués de presse (pas de blog structuré)</td></tr>
+    <tr><td>Health Garden</td><td>Promo + communautaire + pédagogie</td><td>Très irrégulier</td><td>27 articles (~400 mots, rudimentaires)</td></tr>
+    <tr><td>ReGeneva</td><td>Pédagogie dominant</td><td>Régulier</td><td>17 articles (listes de mots-clés, sans date)</td></tr>
+    <tr><td>La Clinique Naturelle</td><td>Pédagogie + présentation</td><td>Rare (1-3 posts/trimestre)</td><td>Articles développés</td></tr>
+    <tr><td>Namaka</td><td>Promotionnel dominant</td><td>Régulier</td><td>Articles publiés en rafale (août 2024 — refonte site)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Observations :</strong></p>
+<ul>
+  <li><strong>Biomed MTC est le seul acteur avec une stratégie de contenu par pathologie substantielle</strong> : pages dédiées surpoids, burn-out, gynécologie, troubles neurologiques, dermatologie, troubles digestifs, maladies auto-immunes. Pages peu optimisées SEO.</li>
+  <li>Le contenu promotionnel et saisonnier (bons cadeaux, offres calendaires) est pratiqué par tous — pratique de marché, pas un différenciateur.</li>
+  <li><strong>Personne ne fait de content marketing structuré orienté acquisition</strong> : articles rudimentaires, sans stratégie SEO, ne ciblant pas les requêtes des personas.</li>
+</ul>
+
+<h4>Acquisition payante (Meta Ads)</h4>
+<table>
+  <thead><tr><th>Acteur</th><th>Activité publicitaire Meta</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Biomed MTC</strong></td><td><strong>77 publicités actives</strong>, 24 créas distinctes, certaines en diffusion depuis >3 mois — investissement soutenu et durable</td></tr>
+    <tr><td><strong>Sinomedica</strong></td><td><strong>34 publicités actives</strong> (depuis déc. 2025), ~400 historiques en 2025 — campagnes multilingues (FR/DE/IT) à fort volume</td></tr>
+    <tr><td>ReGeneva</td><td>16 publicités inactives de 2025 — activité passée, arrêtée</td></tr>
+    <tr><td>Health Garden</td><td>Aucune publicité identifiée</td></tr>
+    <tr><td>La Clinique Naturelle</td><td>Aucune publicité identifiée</td></tr>
+    <tr><td>Namaka</td><td>1 publicité (mai 2025, 1 semaine) — test isolé</td></tr>
+  </tbody>
+</table>
+
+<h4>Systèmes de réservation</h4>
+<table>
+  <thead><tr><th>Acteur</th><th>Outil</th></tr></thead>
+  <tbody>
+    <tr><td>Biomed MTC</td><td><strong>OneDoc</strong> (embed site) + téléphone + WhatsApp</td></tr>
+    <tr><td>Health Garden</td><td><strong>OneDoc</strong></td></tr>
+    <tr><td>Namaka</td><td>Salonkee.ch</td></tr>
+    <tr><td>La Clinique Naturelle</td><td>Perfactive.ch</td></tr>
+    <tr><td>ReGeneva</td><td>Shopify (boutique)</td></tr>
+  </tbody>
+</table>
+
+<h4>Signaux de confiance et crédibilité</h4>
+<p><strong>Agréments ASCA/EMR/RME :</strong> affichés clairement par Biomed MTC et Sinomedica — "remboursé par votre complémentaire" est l'argument de conversion le plus puissant sur le marché suisse.</p>
+<p><strong>Volume d'avis Google :</strong> Biomed MTC (428 avis, 4,9/5) domine très largement.</p>
+<p><strong>Présence presse :</strong> Biomed MTC (Marie Claire, Tribune de Genève) et Sinomedica (revues de presse actives depuis 2010). Namaka dispose d'une section presse dédiée sur Instagram.</p>
+
+<p><strong>Mots-clés d'avis Google Maps révélateurs :</strong></p>
+<table>
+  <thead><tr><th>Acteur</th><th>Mots-clés dominants</th></tr></thead>
+  <tbody>
+    <tr><td>Biomed MTC</td><td>Docteur (62), Bienveillance (30), Perte de poids (21), Compétence (17)</td></tr>
+    <tr><td>Sinomedica</td><td>Docteur (11), Bienveillance (6), Perte de poids (6), Humaine (5)</td></tr>
+    <tr><td>ReGeneva</td><td>Équipe (22), Confiance (14), Travail (10), Injection (9), Peau (7)</td></tr>
+    <tr><td>Health Garden</td><td>Médecine chinoise (10), Massage thérapeutique (5), Bienveillance (4)</td></tr>
+    <tr><td>Namaka</td><td>Flottaison, Relaxation, Apesanteur, Caisson d'isolation sensorielle</td></tr>
+  </tbody>
+</table>
+
+<p>La perception MTC est dominée par la figure du "docteur" et la "bienveillance" — registre médical-humain. Samma a l'opportunité de construire un profil d'avis distinct, articulé autour de l'expérience et des résultats.</p>
+
+<h4>Qualité esthétique et UX des sites</h4>
+<ul>
+  <li><strong>Biomed MTC</strong> : site complet et fonctionnel, très médical, sans identité esthétique.</li>
+  <li><strong>Sinomedica</strong> : structuré, multilingue (4 langues), sans proposition visuelle différenciante.</li>
+  <li><strong>Health Garden</strong> et <strong>La Clinique Naturelle</strong> : sites fonctionnels mais rudimentaires.</li>
+  <li><strong>Namaka</strong> est l'exception positive — site identifié comme le plus esthétique du panel.</li>
+</ul>
+
+</div>
+
+<script>
+function checkPassword() {
+  var input = document.getElementById('password-input').value;
+  if (input === 'SAMMA_2026_CP') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('document-content').style.display = 'block';
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('password-input').value = '';
+    document.getElementById('password-input').focus();
+  }
+}
+document.getElementById('password-input').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') checkPassword();
+});
+</script>
+
+</body>
+</html>
